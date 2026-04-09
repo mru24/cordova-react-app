@@ -1,16 +1,13 @@
-
 import './App.css'
 
-function App({initialCoords}) {
+function App({coords}) {
 
   return (
     <>
       <h1>App ready</h1>
-      {initialCoords.lat}/{initialCoords.lng}
+      <p>{coords ? `Lat: ${coords.lat}, Lng: ${coords.lng}` : "Locating..."}</p>
     </>
   )
 }
 
 export default App
-
-
