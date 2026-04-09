@@ -8,3 +8,16 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+
+document.addEventListener('deviceready', () => {
+  console.log('CORDOVA onDeviceReady');
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      console.log('Lat:', pos.coords.latitude);
+      console.log('Lng:', pos.coords.longitude);
+    },
+    (err) => {
+      console.error(err);
+    }
+  );
+});
