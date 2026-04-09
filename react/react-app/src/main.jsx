@@ -3,21 +3,27 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = createRoot(document.getElementById('root'));
+
+// Create a function to start React
+const startApp = (coords = null) => {
+  root.render(
+    <StrictMode>
+      <App initialCoords={coords} />
+    </StrictMode>
+  );
+};
 
 document.addEventListener('deviceready', () => {
-  console.log('CORDOVA onDeviceReady');
   navigator.geolocation.getCurrentPosition(
     (pos) => {
-      console.log('Lat:', pos.coords.latitude);
-      console.log('Lng:', pos.coords.longitude);
+      // Start React with the real data
+      startApp({ lat: pos.coords.latitude, lng: pos.coords.longitude });
     },
     (err) => {
       console.error(err);
+      // Start React anyway so the user doesn't see a blank screen
+      startApp();
     }
   );
-});
+}, false);
